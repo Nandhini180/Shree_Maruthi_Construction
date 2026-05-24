@@ -28,6 +28,70 @@ document.addEventListener('DOMContentLoaded', function() {
 
     console.log(`✓ Observing ${scrollRevealElements.length} elements for scroll animations`);
 
+    const statNumbers = document.querySelectorAll('.stat-number');
+
+    statNumbers.forEach(number => {
+        const suffix = number.dataset.suffix || '';
+        number.textContent = `1${suffix}`;
+    });
+
+    function animateStatNumber(element) {
+        if (element.dataset.counted === 'true') {
+            return;
+        }
+
+        element.dataset.counted = 'true';
+
+        const target = Number(element.dataset.target || 0);
+        const suffix = element.dataset.suffix || '';
+        const duration = 1600;
+        const startTime = performance.now();
+        element.textContent = `1${suffix}`;
+
+        function updateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+            const currentValue = Math.max(1, Math.round(1 + (target - 1) * easedProgress));
+
+            element.textContent = `${currentValue}${suffix}`;
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                element.textContent = `${target}${suffix}`;
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+    }
+
+    if (statNumbers.length) {
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const number = entry.target.matches('.stat-number')
+                        ? entry.target
+                        : entry.target.querySelector('.stat-number');
+
+                    if (number) {
+                        animateStatNumber(number);
+                    }
+
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.25,
+            rootMargin: '0px 0px -80px 0px'
+        });
+
+        statNumbers.forEach(number => {
+            const statCard = number.closest('.stat-item');
+            statObserver.observe(statCard || number);
+        });
+    }
+
     // Trigger animations for elements already in viewport on page load
     setTimeout(() => {
         scrollRevealElements.forEach(element => {
@@ -41,6 +105,20 @@ document.addEventListener('DOMContentLoaded', function() {
             
             if (isInViewport) {
                 element.classList.add('active');
+            }
+        });
+
+        statNumbers.forEach(number => {
+            const rect = number.getBoundingClientRect();
+            const isInViewport = (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+
+            if (isInViewport) {
+                animateStatNumber(number);
             }
         });
     }, 100);

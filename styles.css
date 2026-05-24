@@ -135,13 +135,14 @@ body {
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 2rem;
+    gap: 1.45rem;
 }
 
 .nav-menu a {
     color: var(--black);
     text-decoration: none;
     transition: color 0.3s;
+    white-space: nowrap;
 }
 
 .nav-menu a:hover {
@@ -231,24 +232,28 @@ body {
 }
 
 .hero-title {
-    font-size: 3.9rem;
+    font-size: 4.2rem;
     color: var(--white);
-    margin-bottom: 2rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    line-height: 1.2;
+    margin-bottom: 1.6rem;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.08;
     margin-top: 25px;
-    
+    text-transform: capitalize;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+
 }
 
 .hero-subtitle {
     font-size: 1.2rem;
-    color: #ccc;
+    color: #f0f4f7;
     margin-bottom: 3rem;
     line-height: 1.8;
     text-align: left;
     margin-top: 25px;
-    
+    font-weight: 700;
+
 }
 
 .hero-image {
@@ -326,16 +331,20 @@ body {
 }
 
 .about-content {
-    max-width: 900px;
+    max-width: 980px;
     margin: 0 auto;
     text-align: center;
 }
 
 .about-text {
-    font-size: 1.1rem;
-    color: var(--text-dark);
-    margin-bottom: 1.5rem;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.16rem;
+    font-weight: 500;
+    line-height: 1.9;
+    color: #26323a;
+    margin-bottom: 1.45rem;
     text-align: center;
+    letter-spacing: 0;
 }
 
 .stats {
@@ -350,6 +359,7 @@ body {
     padding: 2rem;
     background: var(--light-bg);
     border-radius: 8px;
+    overflow: hidden;
 }
 
 .stat-item h3 {
@@ -600,7 +610,36 @@ body {
 /* Contact Section */
 .contact {
     padding: 80px 20px;
-    background: var(--primary-color);
+    background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.14), transparent 26%),
+        radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.12), transparent 24%),
+        linear-gradient(135deg, #082331 0%, #174b5f 42%, #0f3342 72%, #071b27 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 72px),
+        linear-gradient(30deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 88px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.contact .container {
+    position: relative;
+    z-index: 1;
+}
+
+.contact .section-title-white {
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.contact .section-subtitle-white {
+    color: rgba(255, 255, 255, 0.86);
 }
 
 .contact-info {
@@ -614,20 +653,43 @@ body {
 .contact-item {
     text-align: center;
     color: var(--white);
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.58);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.07));
 }
 
 .contact-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f2c94c 0%, #d48b2a 100%);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .contact-item h3 {
     font-size: 1.3rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
 }
 
 .contact-item p {
     line-height: 1.8;
+    color: rgba(255, 255, 255, 0.92);
 }
 
 .contact-item a {
@@ -640,13 +702,22 @@ body {
     opacity: 0.8;
 }
 
+.contact-location {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 /* =============================================
    ENQUIRY FORM SECTION WITH WHATSAPP STYLING
    ============================================= */
 
-.enquiry-section {
-    padding: 80px 20px;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+#enquiry-form.enquiry-section {
+    padding: 42px 20px;
+    background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.1), transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(190, 196, 203, 0.14), transparent 24%),
+        linear-gradient(135deg, #20242a 0%, #343a41 52%, #555b62 100%);
     position: relative;
     overflow: hidden;
 }
@@ -658,54 +729,58 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M0 0L100 100M100 0L0 100" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
-    opacity: 0.3;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M0 0L100 100M100 0L0 100" stroke="rgba(255,255,255,0.07)" stroke-width="2"/></svg>');
+    opacity: 0.38;
 }
 
-.enquiry-section .container {
-    max-width: 900px;
+#enquiry-form.enquiry-section .container {
+    max-width: 640px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 10px;
+    padding: 24px 22px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
 }
 
 .form-header {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 22px;
 }
 
-.form-title {
-    font-size: 2.5rem;
+#enquiry-form .form-title {
+    font-size: 1.55rem;
     font-weight: 700;
     color: #1a202c;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-.form-description {
-    font-size: 1.1rem;
+#enquiry-form .form-description {
+    font-size: 0.9rem;
     color: #4a5568;
-    margin-bottom: 25px;
+    margin-bottom: 14px;
 }
 
 .whatsapp-badge {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     background: linear-gradient(135deg, #2a7ba8 0%, #1e5a7d 100%);
     color: white;
-    padding: 12px 25px;
+    padding: 8px 18px;
     border-radius: 50px;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.86rem;
     box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3) ;
     animation: pulse 2s infinite;
 }
 
 .whatsapp-icon-small {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
 }
 
 @keyframes pulse {
@@ -720,28 +795,28 @@ body {
 /* Form Styles */
 .enquiry-form {
     background: white;
-    padding: 50px;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
 }
 
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    margin-bottom: 25px;
+    gap: 14px;
+    margin-bottom: 10px;
 }
 
 .form-group {
-    margin-bottom: 25px;
+    margin-bottom: 12px;
 }
 
 .form-group label {
     display: block;
     font-weight: 600;
     color: #2d3748;
-    margin-bottom: 10px;
-    font-size: 0.95rem;
+    margin-bottom: 7px;
+    font-size: 0.86rem;
 }
 
 .required {
@@ -752,10 +827,10 @@ body {
 .form-group input,
 .form-group textarea {
     width: 100%;
-    padding: 15px 18px;
+    padding: 9px 12px;
     border: 2px solid #e2e8f0;
-    border-radius: 10px;
-    font-size: 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
     font-family: inherit;
     transition: all 0.3s ease;
     background: #f7fafc;
@@ -771,7 +846,7 @@ body {
 
 .form-group textarea {
     resize: vertical;
-    min-height: 120px;
+    min-height: 74px;
 }
 
 .form-group input::placeholder,
@@ -798,23 +873,23 @@ body {
 /* Submit Button */
 .submit-btn {
     width: 100%;
-    padding: 18px 35px;
+    padding: 13px 26px;
     background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
     color: white;
     border: none;
-    border-radius: 12px;
-    font-size: 1.1rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 9px;
     box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    margin-top: 30px;
+    margin-top: 16px;
 }
 
 .submit-btn:hover {
@@ -832,8 +907,8 @@ body {
 }
 
 .btn-icon {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
 }
 
 /* Notification Styles */
@@ -955,7 +1030,26 @@ body {
 /* WhatsApp Section */
 .whatsapp-section {
     padding: 60px 20px;
-    background: var(--primary-color);
+    margin-top: 0;
+    background: linear-gradient(135deg, #082331 0%, #174b5f 42%, #0f3342 72%, #071b27 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.whatsapp-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 72px),
+        linear-gradient(30deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 88px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.whatsapp-section .container {
+    position: relative;
+    z-index: 1;
 }
 
 .whatsapp-box {
@@ -1101,20 +1195,20 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .enquiry-section {
-        padding: 60px 15px;
+    #enquiry-form.enquiry-section {
+        padding: 42px 15px;
     }
 
-    .form-title {
-        font-size: 1.8rem;
+    #enquiry-form .form-title {
+        font-size: 1.4rem;
     }
 
-    .form-description {
-        font-size: 1rem;
+    #enquiry-form .form-description {
+        font-size: 0.88rem;
     }
 
     .enquiry-form {
-        padding: 30px 20px;
+        padding: 20px 16px;
     }
 
     .form-row {
@@ -1123,8 +1217,8 @@ body {
     }
 
     .submit-btn {
-        padding: 16px 25px;
-        font-size: 1rem;
+        padding: 13px 20px;
+        font-size: 0.92rem;
     }
 
     .notification {
@@ -1152,19 +1246,19 @@ body {
 }
 
 @media (max-width: 480px) {
-    .form-title {
-        font-size: 1.5rem;
+    #enquiry-form .form-title {
+        font-size: 1.25rem;
     }
 
     .whatsapp-badge {
-        font-size: 0.85rem;
-        padding: 10px 20px;
+        font-size: 0.8rem;
+        padding: 8px 14px;
     }
 
     .form-group input,
     .form-group textarea {
-        padding: 12px 15px;
-        font-size: 0.95rem;
+        padding: 9px 12px;
+        font-size: 0.88rem;
     }
 }
 
@@ -1189,7 +1283,7 @@ body {
     }
 
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 3rem;
     }
 }
 
@@ -1216,7 +1310,7 @@ body {
     }
 
     .hero-title {
-        font-size: 2rem;
+        font-size: 2.45rem;
     }
 
     .hero-subtitle {
@@ -1255,8 +1349,8 @@ body {
 
 @media (max-width: 480px) {
     .hero-title {
-        font-size: 1.8rem;
-        letter-spacing: 1px;
+        font-size: 2rem;
+        letter-spacing: 0;
     }
 
     .hero-subtitle {
